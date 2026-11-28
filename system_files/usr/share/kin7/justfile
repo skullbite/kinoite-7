@@ -3,13 +3,6 @@ import "just/config.just"
 _default:
     @7just --list
 
-motd:
-   @echo "  {{ BG_BLUE + BOLD }} Welcome to Kinoite 7 󰨡 {{ NORMAL }}"
-   @echo 
-   @echo "  I: tmp"
-   @echo "  S: tmp"
-   @echo
-
 set-bash-profile $option="choose":
     #!/bin/bash
     set -e pipefail
@@ -113,3 +106,30 @@ _write-kvantum-config:
     else
         echo "File already exists"
     fi
+
+_motd:
+   #!/bin/bash
+   DEPLOYMENT_DATA=$(rpm-ostree status --json | jq ".deployments[0]")
+   IMAGE_NAME=$(echo $DEPLOYMENT_DATA | jq -r '.["container-image-reference"]')
+   STATUS="Healthy "
+   STATUS_TIP=""
+   if [[ $IMAGE_NAME == "ostree-image-signed"* ]]; then
+       STATUS="Unhealthy "
+       STATUS_TIP="{{ BOLD }}󰅏 It appears you are on an unsigned version of Kinoite 7. Run '7just rebase-to-signed' to fix this. {{ NORMAL }}"
+   fi
+
+   # THE_ONLY_CMD="{{ YELLOW + BOLD }}7just --choose{{ NORMAL }}"
+
+   
+   
+   echo "  Welcome to Kinoite 7 󰨡 "
+   echo 
+   echo "    {{ YELLOW + BOLD }}$IMAGE_NAME{{ NORMAL }}"
+   echo "  󰟀  {{ YELLOW + BOLD }}Boot Status: $STATUS{{ NORMAL }}"
+   echo
+   # echo "  Command(s)                                | Description"
+   # echo "————————————————————————————————————————————＋———————————————————————————————————————————"
+   # echo " $THE_ONLY_CMD                              | List all availible tweaks"
+   #echo
+   echo "  $STATUS_TIP"
+   echo " • {{ YELLOW + BOLD }}Report an issue{{ NORMAL }} https://github.com/skullbite/kinoite-7"
