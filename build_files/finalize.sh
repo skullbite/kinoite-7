@@ -15,9 +15,7 @@ rm /usr/libexec/ublue-motd
 
 echo "kinoite7" >> /etc/hostname
 
-# bazzite-deck will totally break with this changed
-if [[ $GAMER == "0" ]]; then
-    cat > /usr/share/ublue-os/image-info.json <<EOF
+cat > /usr/share/kin7/image-info.json <<EOF
 {
   "image-name": "kinoite-7",
   "image-vendor": "skullbite",
@@ -30,7 +28,11 @@ if [[ $GAMER == "0" ]]; then
   "version-pretty": "$(rpm -E %fedora)"
 }
 EOF
-fi
+
+# bazzite-deck will totally break with this changed
+# if [[ $GAMER == "0" ]]; then
+#    cp -f /usr/share/kin7/image-info.json /usr/share/ublue-os/image-info.json
+# fi
 
 TAG="Desktop"
 if [[ $GAMER == "1" ]]; then
