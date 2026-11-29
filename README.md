@@ -67,8 +67,9 @@ Currently there is no ISO to install Kinoite 7 with. Install [Fedora Kinoite](ht
 
 ## Credits
 - Universal Blue: [Bootc Image Template](https://github.com/ublue-os/image-template), [Bazzite-Deck](https://github.com/ublue-os/bazzite) image, and [Kinoite](https://github.com/ublue-os/main) image
-- WhackyIdeas + AeroShell Community: [AeroThemePlasma](https://gitgud.io/aeroshell/atp/aerothemeplasma)
+- WackyIdeas + AeroShell Community: [AeroThemePlasma](https://gitgud.io/aeroshell/atp/aerothemeplasma)
 - catpswin56: [AeroShell Gadgets](https://gitgud.io/aeroshell/aeroshell-gadgets), [Linver](https://gitgud.io/wackyideas/linver)
+- furkrn: [PlymouthVista](https://github.com/furkrn/PlymouthVista)
 - ActuallyAridan: [Task Manager Recreation](https://github.com/actuallyaridan/linux-taskmgr)
 - Albert Tomanek: Aero [Dolphin](https://gitgud.io/atmk/dolphin-aero)/[GwenView](https://gitgud.io/atmk/dolphin-gwenview)
 - Shiny Lisan: Assisted in setting a default wallpaper for the OS
