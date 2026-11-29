@@ -26,7 +26,7 @@ printf "$DRACUT_CONF" > "$DRACUT_CONF_LOCATION"
 
 /usr/bin/dracut --force --regenerate-all --verbose
 
-KERNEL_VERSION=$(ls /lib/modules | grep fc | sed -z "s/\n.*//g")
+KERNEL_VERSION=$(ls /lib/modules | grep fc)
 
 /usr/bin/dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible -v --add ostree -f "/lib/modules/${KERNEL_VERSION}/initramfs.img"
 chmod 0600 "/lib/modules/${KERNEL_VERSION}/initramfs.img"
