@@ -35,6 +35,11 @@ EOF
 #    cp -f /usr/share/kin7/image-info.json /usr/share/ublue-os/image-info.json
 # fi
 
+
+mv /usr/bin/plasma-systemmonitor /usr/bin/plasma-systemmonitor.real
+ln -s /usr/bin/plasma-systemmonitor-wrapper /usr/bin/plasma-systemmonitor
+sed -i "s/Exec=plasma-systemmonitor/Exec=plasma-systemmonitor.real/g" /usr/share/applications/org.kde.plasma-systemmonitor.desktop
+
 TAG="Desktop"
 if [[ $GAMER == "1" ]]; then
     TAG="Gamer"
