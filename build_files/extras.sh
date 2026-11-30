@@ -43,10 +43,14 @@ cd aeroshell-gadgets
 build-and-install
 cd /tmp
 
-git clone --dept 1 https://github.com/actuallyaridan/linux-explorer.git
+git clone --depth 1 https://github.com/actuallyaridan/linux-explorer.git
 cd linux-explorer
 build-and-install
 cd /tmp
+
+git clone --depth 1 https://gitgud.io/Gamer95875/Windows-7-Better.git
+mv Windows-7-Better /usr/share/themes
+
 
 # git clone https://gitgud.io/atmk/app-store.git
 # cd app-store
