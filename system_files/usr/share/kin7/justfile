@@ -107,7 +107,9 @@ _kin7-init-wrappers:
     fi
 
     7just set-task-manager task-manager
-    7just
+    7just set-file-explorer dolphin
+    
+    touch $init_file
     
 
 _write-kvantum-config:
