@@ -12,6 +12,4 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     export GAMER=0 && \
     /ctx/build.sh
 
-# RUN usermod -p "$(echo "debug" | mkpasswd -s)" root
-
 RUN bootc container lint
