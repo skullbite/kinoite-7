@@ -1,0 +1,1 @@
+JUST_COMPLETE=bash 7just
