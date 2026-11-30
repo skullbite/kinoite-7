@@ -95,6 +95,20 @@ _kin7-init:
     mkdir -p ~/.config
     touch $init_file
 
+_kin7-init-wrappers:
+    #!/bin/bash
+
+    set -e pipefail
+
+    init_file=~/.config/kin7-wrappers-initialized
+
+    if [[ -f $init_file ]]; then
+        exit
+    fi
+
+    7just set-task-manager task-manager
+    
+
 _write-kvantum-config:
     #!/bin/bash
     set -e pipefail

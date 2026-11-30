@@ -40,6 +40,10 @@ mv /usr/bin/plasma-systemmonitor /usr/bin/plasma-systemmonitor.real
 ln -s /usr/bin/plasma-systemmonitor-wrapper /usr/bin/plasma-systemmonitor
 sed -i "s/Exec=plasma-systemmonitor/Exec=plasma-systemmonitor.real/g" /usr/share/applications/org.kde.plasma-systemmonitor.desktop
 
+mv /usr/bin/dolphin /usr/bin/dolphin.real
+ln -s /usr/bin/dolphin-wrapper /usr/bin/dolphin
+sed -i "s/Exec=dolphin/Exec=dolphin.real/g" /usr/share/applications/org.kde.dolphin.desktop
+
 TAG="Desktop"
 if [[ $GAMER == "1" ]]; then
     TAG="Gamer"
