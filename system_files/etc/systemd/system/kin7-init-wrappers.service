@@ -1,0 +1,9 @@
+[Unit]
+Description=Fix the wrappers for swappable apps, should only happen once
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/7just _kin7-init-wrappers
+
+[Install]
+WantedBy=multi-user.target
