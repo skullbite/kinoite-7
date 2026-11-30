@@ -107,6 +107,7 @@ _kin7-init-wrappers:
     fi
 
     7just set-task-manager task-manager
+    7just
     
 
 _write-kvantum-config:
@@ -123,27 +124,37 @@ _write-kvantum-config:
 
 _motd:
    #!/bin/bash
-   DEPLOYMENT_DATA=$(rpm-ostree status --json | jq ".deployments[0]")
+   DEPLOYMENT_DATA=$(rpm-ostree status --json | jq ".deployments[] | select(.booted == true)")
    IMAGE_NAME=$(echo $DEPLOYMENT_DATA | jq -r '.["container-image-reference"]')
-   STATUS="Healthy "
+   STATUS="{{ GREEN }}Healthy{{ NORMAL }}"
    STATUS_TIP=""
-   if [[ $IMAGE_NAME == "ostree-image-signed"* ]]; then
-       STATUS="Unhealthy "
+   if [[ $IMAGE_NAME != "ostree-image-signed"* ]]; then
+       STATUS="{{ RED }}Unhealthy {{NORMAL}}"
        STATUS_TIP="{{ BOLD }}󰅏 It appears you are on an unsigned version of Kinoite 7. Run '7just rebase-to-signed' to fix this. {{ NORMAL }}"
    fi
 
    # THE_ONLY_CMD="{{ YELLOW + BOLD }}7just --choose{{ NORMAL }}"
+   . /etc/os-release
+   echo "{{ BOLD + YELLOW }}* Welcome to $NAME{{ NORMAL }}"
+   echo
+   echo "{{BOLD}}Image:{{NORMAL}} $IMAGE_NAME"
+   echo "{{BOLD}}Boot Status:{{NORMAL}} $STATUS"
+   echo
+   echo "{{ITALIC}}Some tip!{{NORMAL}}"
+   echo
 
    
+   # just realized TerminalVector prints WAY too small to show icons properly.
+   # gonna have to scrap the ublue-eqse motd :(
    
-   echo "  Welcome to Kinoite 7 󰨡 "
-   echo 
-   echo "    {{ YELLOW + BOLD }}$IMAGE_NAME{{ NORMAL }}"
-   echo "  󰟀  {{ YELLOW + BOLD }}Boot Status: $STATUS{{ NORMAL }}"
-   echo
-   # echo "  Command(s)                                | Description"
-   # echo "————————————————————————————————————————————＋———————————————————————————————————————————"
-   # echo " $THE_ONLY_CMD                              | List all availible tweaks"
-   #echo
-   echo "  $STATUS_TIP"
-   echo " • {{ YELLOW + BOLD }}Report an issue{{ NORMAL }} https://github.com/skullbite/kinoite-7"
+   # echo "  Welcome to Kinoite 7 󰨡 "
+   # echo 
+   # echo "    {{ YELLOW + BOLD }}$IMAGE_NAME{{ NORMAL }}"
+   # echo "  󰟀  {{ YELLOW + BOLD }}Boot Status: $STATUS{{ NORMAL }}"
+   # echo
+   # # echo "  Command(s)                                | Description"
+   # # echo "————————————————————————————————————————————＋———————————————————————————————————————————"
+   # # echo " $THE_ONLY_CMD                              | List all availible tweaks"
+   # #echo
+   # echo "  $STATUS_TIP"
+   # echo " • {{ YELLOW + BOLD }}Report an issue{{ NORMAL }} https://github.com/skullbite/kinoite-7"
