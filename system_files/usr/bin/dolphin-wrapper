@@ -1,9 +1,9 @@
 #!/bin/bash
 
 if [[ $(7just get-file-explorer) == "file-explorer" ]]; then
-    explorer $@
+    explorer "$@"
 elif [[ $(7just get-file-explorer) == "dolphin" ]]; then
-    dolphin.real $@
+    dolphin.real "$@"
 else
-    dolphin.real $@
+    dolphin.real "$@"
 fi
