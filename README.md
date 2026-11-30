@@ -17,46 +17,62 @@
 > Please [reinstall](#neither-of-these) instead.
 
 #### Coming from Fedora Kinoite or a derivative (Bazzite-KDE, Aurora, etc):
+
+##### Desktop
 ```sh
-# Desktop
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7:latest 
+```
 
-# Desktop + NVIDIA drivers
+##### Desktop + NVIDIA drivers
+```sh
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7-nvidia:latest 
+```
 
-# Bazzite Deck + Kinoite 7
+##### Bazzite Deck + Kinoite 7
+```sh
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7-gamer:latest 
+```
 
-# Bazzite Deck + Kinoite 7 + NVIDIA drivers
+##### Bazzite Deck + Kinoite 7 + NVIDIA drivers
+```sh
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7-gamer-nvidia:latest 
 ```
-
+----
 #### Coming from another bootc OS:
+> [!NOTE]
+> It is recommended to rebase to a signed image after this (shown above)
+
+##### Desktop
 ```sh
-# It's recommended to `rpm-ostree rebase` to a signed image after you `bootc switch` (shown above)
-
-# Desktop
 sudo bootc switch ghcr.io/skullbite/kinoite-7:latest
+```
 
-# Desktop + NVIDIA drivers
+##### Desktop + NVIDIA drivers
+```sh
 sudo bootc switch ghcr.io/skullbite/kinoite-7-nvidia:latest
-
-# Bazzite Deck + Kinoite 7
+```
+##### Bazzite Deck + Kinoite 7
+```sh
 sudo bootc switch ghcr.io/skullbite/kinoite-7-gamer:latest 
+```
 
-# Bazzite Deck + Kinoite 7 + NVIDIA drivers
+##### Bazzite Deck + Kinoite 7 + NVIDIA drivers
+```sh
 sudo bootc switch ghcr.io/skullbite/kinoite-7-gamer-nvidia:latest
 ```
+---
 
 ### Neither of these?
 Currently there is no ISO to install Kinoite 7 with. Install [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/download/), and [rebase](#coming-from-fedora-kinoite-or-a-derivative-bazzite-kde-aurora-etc) to Kinoite 7 afterwards.
 
 ## Credits
 - Universal Blue: [Bootc Image Template](https://github.com/ublue-os/image-template), [Bazzite-Deck](https://github.com/ublue-os/bazzite) image, and [Kinoite](https://github.com/ublue-os/main) image
-- AeroShell Community: [AeroThemePlasma](https://gitgud.io/aeroshell/atp/aerothemeplasma)
-- catpswin56: [AeroShell Gadgets](https://gitgud.io/aeroshell/aeroshell-gadgets), [Linver](https://gitgud.io/wackyideas/linver)
-- ActuallyAridan: [Task Manager Recreation](https://github.com/actuallyaridan/linux-taskmgr)
+- WackyIdeas + AeroShell Community: [AeroThemePlasma](https://gitgud.io/aeroshell/atp/aerothemeplasma)
+- catpswin56: [AeroShell Gadgets](https://gitgud.io/aeroshell/aeroshell-gadgets), [Linver (About Windows Recreation)](https://gitgud.io/wackyideas/linver)
+- furkrn: [PlymouthVista](https://github.com/furkrn/PlymouthVista)
+- ActuallyAridan: [Task Manager Recreation](https://github.com/actuallyaridan/linux-taskmgr), [File Explorer Recreation](https://github.com/actuallyaridan/linux-explorer)
 - Albert Tomanek: Aero [Dolphin](https://gitgud.io/atmk/dolphin-aero)/[GwenView](https://gitgud.io/atmk/dolphin-gwenview)
+- Shiny Lisan: Assisted in setting a default wallpaper for the OS
 - Frutiger Aero Archive: [W7 Wallpapers](https://frutigeraeroarchive.org/wallpapers/windows_7)
 - CachyOS: Two extra [wallpapers](https://github.com/CachyOS/cachyos-wallpapers) (wave, wave2-dark)
 - WinBlues 7: Doing this idea first
