@@ -4,7 +4,7 @@ set-config := "/usr/libexec/kin7-config-set"
 get-task-manager:
     @{{ get-config }} task-manager task-manager
 
-set-get-task-manager $option="choose":
+set-task-manager $option="choose":
     #!/bin/bash
 
     set -e pipefail
