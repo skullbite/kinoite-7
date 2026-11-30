@@ -37,7 +37,8 @@ cp HackNerdFont*.ttf /usr/share/fonts
 # cp TerminalVector.ttf /usr/share/fonts
 cp -r /tmp/segoe/font /usr/share/fonts
 
-fc-cache -f -r -v
+# called in finialize.sh now
+# fc-cache -f -r -v
 
 # wallpapers
 tar -xvf /ctx/wallpapers.tar.gz

@@ -2,6 +2,7 @@
 
 rsync -rvK /ctx/sys/ /
 
+fc-cache -f -r -v
 
 if [[ $GAMER == "1" ]]; then
     /ctx/gamer.sh
