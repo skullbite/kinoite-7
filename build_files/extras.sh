@@ -10,10 +10,10 @@ cd libaero-qt
 build-and-install
 cd /tmp
 
-# git clone --depth 1 https://gitgud.io/atmk/kitemviews.git
-# cd kitemviews
-# build-and-install
-# cd /tmp
+git clone --depth 1 https://gitgud.io/atmk/kitemviews.git
+cd kitemviews
+build-and-install
+cd /tmp
 
 git clone --depth 1 https://gitgud.io/atmk/gwenview-aero.git
 cd gwenview-aero
@@ -36,21 +36,28 @@ cd /tmp
 git clone --depth 1 https://github.com/actuallyaridan/linux-taskmgr.git
 cd linux-taskmgr
 build-and-install
-
 cd /tmp 
 
 git clone --depth 1 https://gitgud.io/aeroshell/aeroshell-gadgets.git
 cd aeroshell-gadgets
 build-and-install
-
 cd /tmp
+
+git clone --depth 1 https://github.com/actuallyaridan/linux-explorer.git
+cd linux-explorer
+build-and-install
+cd /tmp
+
+git clone --depth 1 https://gitgud.io/Gamer95875/Windows-7-Better.git
+mv Windows-7-Better /usr/share/themes
+
 
 # git clone https://gitgud.io/atmk/app-store.git
 # cd app-store
 # git checkout flatpak
+# sed -i '/target_link_libraries(app-store/i target_include_directories(app-store PRIVATE "/usr/include")' CMakeLists.txt
 # build-and-install
-
-cd /tmp
+# cd /tmp
 
 # git clone https://github.com/ublue-os/yafti-gtk.git
 # cd yafti-gtk
