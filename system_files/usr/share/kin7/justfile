@@ -64,23 +64,6 @@ update:
         fi
     ) & &>/dev/null
 
-set-cmd-prompt-konsole-theme:
-    #!/bin/bash
-    set -e pipefail
-
-    konsole_path=~/.local/share/konsole/
-
-    gum confirm "{{ YELLOW + BOLD }}This will overwrite your konsole config. Would you like to continue?{{ NORMAL }}"
-    mkdir -p $konsole_path
-    if [[ ! -f $konsole_path/Kinoite7.profile ]]; then
-        echo "{{ BOLD }}Wrting Kinoite7 konsole profile{{ NORMAL }}"
-        ln -s /usr/share/kin7/config/konsole.profile $konsole_path/Kinoite7.profile
-    fi
-
-    echo "{{ BOLD }}Writing konsole config{{ NORMAL }}"
-    cat /usr/share/kin7/config/konsolerc > ~/.config/konsolerc
-
-    echo "{{ GREEN + BOLD }}Done. Open konsole again to see changes.{{ NORMAL }}"
 
 _kin7-init:
     #!/bin/bash
