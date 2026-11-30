@@ -1,7 +1,7 @@
 #!/bin/bash
 
 if [[ $(7just get-file-explorer) == "file-explorer" ]]; then
-    taskmgr $@
+    explorer $@
 elif [[ $(7just get-file-explorer) == "dolphin" ]]; then
     dolphin.real $@
 else
