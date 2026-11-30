@@ -1,9 +1,9 @@
 #!/bin/bash
 
 if [[ $(7just get-task-manager) == "task-manager" ]]; then
-    taskmgr $@
-elif [[ $(7just get-task-manager) == "system-monitor" ]]
-    plasma-systemmonitor.real $@
+    taskmgr "$@"
+elif [[ $(7just get-task-manager) == "system-monitor" ]]; then
+    plasma-systemmonitor.real "$@"
 else
-    plasma-systemmonitor.real $@
+    plasma-systemmonitor.real "$@"
 fi
