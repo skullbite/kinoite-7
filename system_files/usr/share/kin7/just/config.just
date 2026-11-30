@@ -44,7 +44,7 @@ get-file-explorer:
 
 set-file-explorer $option="choose":
     #!/bin/bash
-    
+
     OPTIONS=("file-explorer dolphin")
 
     if [[ $option == "choose" ]]; then
@@ -78,8 +78,7 @@ set-file-explorer $option="choose":
 
 _mask-desktop-file $target $delete_target:
     #!/bin/bash
-    
+
     rm -f ~/.local/share/applications/$delete_target.desktop
     cp /usr/share/applications/$target.desktop ~/.local/share/applications
     sed -i "s/\[Desktop Entry\]/[Desktop Entry]\nNoDisplay=true/" ~/.local/share/applications/$target.desktop
-
