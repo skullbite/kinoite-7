@@ -40,6 +40,6 @@ set-task-manager $option="choose":
     mkdir -p ~/.local/share/applications
     rm -f ~/.local/share/applications/$DELETE_TARGET
     cp /usr/share/applications/$TARGET.desktop ~/.local/share/applications
-    sed -i "s/\[Desktop Entry\]/[Desktop Entry]\nHidden=true/" ~/.local/share/applications/$TARGET.desktop
+    sed -i "s/\[Desktop Entry\]/[Desktop Entry]\NoDisplay=true/" ~/.local/share/applications/$TARGET.desktop
 
     {{ set-config }} system-monitor $opt
