@@ -142,7 +142,7 @@ _motd:
    echo "{{BOLD}}Image:{{NORMAL}} $IMAGE_NAME"
    echo "{{BOLD}}Boot Status:{{NORMAL}} $STATUS"
    echo
-   echo "{{ITALIC}}Some tip!{{NORMAL}}"
+   echo "{{ITALIC}}Run '7just' to configure your system!{{NORMAL}}"
    echo
 
    
