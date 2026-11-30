@@ -2,7 +2,7 @@
 
 set -eoux pipefail
 
-KERNEL_PKGS_ORIG=(kernel kernel-{core,modules,modules-core,modules-extra,tools-libs,tools})
+KERNEL_PKGS_ORIG=(kernel kernel-{core,modules,modules-core,modules-extra})
 
 # removing them all at once is slower
 for pkg in "${KERNEL_PKGS_ORIG[@]}"; do
