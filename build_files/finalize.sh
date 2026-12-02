@@ -61,4 +61,3 @@ sed -i "s/Variant=.*/Variant=${TAG} Edition/g" /etc/xdg/aerothemeplasma/kcm-abou
 
 systemctl enable podman.socket
 systemctl enable kin7-init.service
-systemctl enable kin7-init-wrappers.service

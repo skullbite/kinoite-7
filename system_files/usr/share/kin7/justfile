@@ -75,6 +75,7 @@ _kin7-init:
     fi
 
     7just _write-kvantum-config
+    7just _kin7-init-wrappers
     mkdir -p ~/.config
     touch $init_file
 
@@ -82,18 +83,10 @@ _kin7-init-wrappers:
     #!/bin/bash
 
     set -e pipefail
-
-    init_file=~/.config/kin7-wrappers-initialized
-
-    if [[ -f $init_file ]]; then
-        exit
-    fi
-
+    
     7just set-task-manager task-manager
     7just set-file-explorer dolphin
-    
-    touch $init_file
-    
+
 
 _write-kvantum-config:
     #!/bin/bash
@@ -128,12 +121,12 @@ _motd:
    echo "{{ITALIC}}Run '7just' to configure your system!{{NORMAL}}"
    echo
 
-   
+
    # just realized TerminalVector prints WAY too small to show icons properly.
    # gonna have to scrap the ublue-eqse motd :(
-   
+
    # echo "  Welcome to Kinoite 7 󰨡 "
-   # echo 
+   # echo
    # echo "    {{ YELLOW + BOLD }}$IMAGE_NAME{{ NORMAL }}"
    # echo "  󰟀  {{ YELLOW + BOLD }}Boot Status: $STATUS{{ NORMAL }}"
    # echo
