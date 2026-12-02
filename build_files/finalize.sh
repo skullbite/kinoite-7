@@ -38,6 +38,9 @@ EOF
 
 mv /usr/bin/plasma-systemmonitor /usr/bin/plasma-systemmonitor.real
 ln -s /usr/bin/plasma-systemmonitor-wrapper /usr/bin/plasma-systemmonitor
+# fixes opening task manager via right clicking panel
+ln -s /usr/bin/plasma-systemmonitor-wrapper /usr/bin/ksysgaurd
+
 sed -i "s/Exec=plasma-systemmonitor/Exec=plasma-systemmonitor.real/g" /usr/share/applications/org.kde.plasma-systemmonitor.desktop
 
 mv /usr/bin/dolphin /usr/bin/dolphin.real
