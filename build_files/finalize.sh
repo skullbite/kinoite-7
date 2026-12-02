@@ -38,7 +38,6 @@ EOF
 
 mv /usr/bin/plasma-systemmonitor /usr/bin/plasma-systemmonitor.real
 ln -s /usr/bin/plasma-systemmonitor-wrapper /usr/bin/plasma-systemmonitor
-
 # fixes opening task manager via right clicking panel
 ln -s /usr/bin/plasma-systemmonitor-wrapper /usr/bin/ksysgaurd
 
