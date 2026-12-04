@@ -53,6 +53,47 @@ toggle-fastfetch-alias:
         echo "{{ GREEN + BOLD }}Fastfetch alias enabled. Open a new terminal to see changes.{{ NORMAL }}"
     fi
 
+install-geckium:
+    #!/bin/bash
+    
+    set -e
+    GECKIUM_PATH=/var/lib/extensions/geckium
+
+    echo "Firefox will open 'about:support' shortly, find the 'Profile Directory' field and share it here."
+    sleep 6
+    firefox about:support
+    
+    read -p "Firefox Profile Path: " PROFILE_PATH
+
+    if [[ ! -d $PROFILE_PATH ]]; then
+        echo "Path not found. Aborting..."
+        exit 1
+    fi
+
+    cd /tmp
+    
+    curl -OSsL https://github.com/Neo-Kitchenfox/Geckium/releases/download/b0.20.21.2/Geckium_Public_Beta_1.19.7.zip
+    unzip -d /tmp/geckium Geckium_Public_Beta_1.19.7.zip
+
+    mkdir -p $GECKIUM_PATH/usr/lib64/firefox/
+    mkdir -p $GECKIUM_PATH/usr/lib/extension-release.d/
+
+    
+    cp -r "/tmp/geckium/Firefox Folder/"* $GECKIUM_PATH/usr/lib64/firefox
+    ln -sf /etc/os-release $GECKIUM_PATH/usr/lib/extension-release.d/extension-release.geckium
+
+    echo "{{ BOLD }}! Authorization is required to merge the geckium extension.{{ NORMAL }}"
+    sudo systemd-sysext merge
+    if [[ -z "$(systemctl status systemd-sysext | grep "; enabled;")" ]]; then
+        echo "{{ BOLD }}! To apply geckium on every boot, you'll need to enable the 'systemd-sysext' service.{{ NORMAL }}"
+        systemctl enable systemd-sysext
+    fi
+
+    cp -r "/tmp/geckium/Profile Folder/"* $PROFILE_PATH
+
+    echo "Geckium installed!"
+    echo "Run 'Clear startup cache...' in the 'about:support' tab, and restart Firefox to see changes."
+
 update:
     #!/bin/bash
     ujust update
@@ -83,7 +124,7 @@ _kin7-init-wrappers:
     #!/bin/bash
 
     set -e pipefail
-    
+
     7just set-task-manager task-manager
     7just set-file-explorer dolphin
 
