@@ -52,7 +52,7 @@ git clone --depth 1 https://gitgud.io/Gamer95875/Windows-7-Better.git
 mv Windows-7-Better /usr/share/themes
 cd /tmp
 
-curl -SsL https://github.com/Neo-Kitchenfox/Geckium/releases/download/b0.20.21.2/Geckium_Public_Beta_1.19.7.zip
+curl -OSsL https://github.com/Neo-Kitchenfox/Geckium/releases/download/b0.20.21.2/Geckium_Public_Beta_1.19.7.zip
 unzip -d /usr/share/geckium Geckium_Public_Beta_1.19.7.zip
 cp -r "/usr/share/geckium/Firefox Folder" /usr/lib64/firefox
 
