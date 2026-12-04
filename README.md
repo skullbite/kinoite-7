@@ -6,7 +6,7 @@
 ![Kinoite 7 Preview](https://github.com/skullbite/kinoite-7/blob/main/repo_files/Preview.png?raw=true)
 
 ## Features
-- Desktop + Gamer editions! (See install)
+- Desktop + Gamer editions! [(?)](#what-are-these-editions)
 - Wallpapers from Windows 7
 - Immersive recreations of Windows 7 apps (WIP)
 
@@ -16,47 +16,50 @@
 >
 > Please [reinstall](#neither-of-these) instead.
 
+> [!WARNING]
+> While Fedora supports ARM, this project **does not**. x86_64 devices only.
+
 #### Coming from Fedora Kinoite or a derivative (Bazzite-KDE, Aurora, etc):
 
-##### Desktop
+##### Desktop Edition [(?)](#what-are-these-editions)
 ```sh
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7:latest 
 ```
 
-##### Desktop + NVIDIA drivers
+##### Desktop Edition + NVIDIA drivers [(?)](#what-are-these-editions)
 ```sh
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7-nvidia:latest 
 ```
 
-##### Bazzite Deck + Kinoite 7
+##### Gamer Edition [(?)](#what-are-these-editions)
 ```sh
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7-gamer:latest 
 ```
 
-##### Bazzite Deck + Kinoite 7 + NVIDIA drivers
+##### Gamer Edition + NVIDIA drivers [(?)](#what-are-these-editions)
 ```sh
 rpm-ostree rebase ostree-image-signed:docker://ghcr.io/skullbite/kinoite-7-gamer-nvidia:latest 
 ```
 ----
 #### Coming from another bootc OS:
 > [!NOTE]
-> It is recommended to rebase to a signed image after this (shown above)
+> It is recommended to rebase to a signed image after this. (shown above)
 
-##### Desktop
+##### Desktop Edition [(?)](#what-are-these-editions)
 ```sh
 sudo bootc switch ghcr.io/skullbite/kinoite-7:latest
 ```
 
-##### Desktop + NVIDIA drivers
+##### Desktop Edition + NVIDIA drivers [(?)](#what-are-these-editions)
 ```sh
 sudo bootc switch ghcr.io/skullbite/kinoite-7-nvidia:latest
 ```
-##### Bazzite Deck + Kinoite 7
+##### Gamer Edition [(?)](#what-are-these-editions)
 ```sh
 sudo bootc switch ghcr.io/skullbite/kinoite-7-gamer:latest 
 ```
 
-##### Bazzite Deck + Kinoite 7 + NVIDIA drivers
+##### Gamer Edition + NVIDIA drivers [(?)](#what-are-these-editions)
 ```sh
 sudo bootc switch ghcr.io/skullbite/kinoite-7-gamer-nvidia:latest
 ```
@@ -64,6 +67,8 @@ sudo bootc switch ghcr.io/skullbite/kinoite-7-gamer-nvidia:latest
 
 ### Neither of these?
 Currently there is no ISO to install Kinoite 7 with. Install [Fedora Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/download/), and [rebase](#coming-from-fedora-kinoite-or-a-derivative-bazzite-kde-aurora-etc) to Kinoite 7 afterwards.
+
+This project only supports x86_64 devices.
 
 ## Credits
 - Universal Blue: [Bootc Image Template](https://github.com/ublue-os/image-template), [Bazzite-Deck](https://github.com/ublue-os/bazzite) image, and [Kinoite](https://github.com/ublue-os/main) image
@@ -77,10 +82,17 @@ Currently there is no ISO to install Kinoite 7 with. Install [Fedora Kinoite](ht
 - CachyOS: Two extra [wallpapers](https://github.com/CachyOS/cachyos-wallpapers) (wave, wave2-dark)
 - WinBlues 7: Doing this idea first
 
+## "What are these editions?"
+### Desktop Edition
+Based on Fedora Kinoite; It is the standard version of Kinoite 7. Includes Steam, Tailscale, Homebrew and extra apps related to AeroThemePlasma.
+
+### Gamer Edition
+Based on Bazzite Deck KDE; Includes Steam's gamescope session, as well as everything else in the desktop edition.
+
 ## "How is this different from WinBlues 7?"
 [WinBlues 7](https://github.com/winblues/winblues7) is another image built by [ledif](https://github.com/ledif) that installs ATP for KDE.
 
-- Kinoite 7 ships both a Desktop and Deck (Gamer) image, whereas WinBlues 7 only ships a Deck Release. 
+- Kinoite 7 ships both a Desktop and Deck (Gamer) image, whereas WinBlues 7 only ships a Deck image. 
 - WinBlues 7 only ships ATP on top of Bazzite Deck, no additional software related to the ATP experience is included.
 
 I heavily recommend checking out the [WinBlues](https://github.com/winblues) project for more bootc OSes meant to simulate older versions of windows for modern linux.
