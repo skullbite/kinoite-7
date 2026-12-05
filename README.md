@@ -76,8 +76,9 @@ This project only supports x86_64 devices.
 - catpswin56: [AeroShell Gadgets](https://gitgud.io/aeroshell/aeroshell-gadgets), [Linver (About Windows Recreation)](https://gitgud.io/wackyideas/linver)
 - furkrn: [PlymouthVista](https://github.com/furkrn/PlymouthVista)
 - ActuallyAridan: [Task Manager Recreation](https://github.com/actuallyaridan/linux-taskmgr), [File Explorer Recreation](https://github.com/actuallyaridan/linux-explorer)
-- Albert Tomanek: Aero [Dolphin](https://gitgud.io/atmk/dolphin-aero)/[GwenView](https://gitgud.io/atmk/dolphin-gwenview)
+- Albert Tomanek: Aero [Dolphin](https://gitgud.io/atmk/dolphin-aero)/[GwenView](https://gitgud.io/atmk/gwenview-aero)/[App Store](https://gitgud.io/atmk/app-store)
 - Shiny Lisan: Assisted in setting a default wallpaper for the OS
+- floatingskies: Fixed a problem with Aero App Store building
 - Frutiger Aero Archive: [W7 Wallpapers](https://frutigeraeroarchive.org/wallpapers/windows_7)
 - CachyOS: Two extra [wallpapers](https://github.com/CachyOS/cachyos-wallpapers) (wave, wave2-dark)
 - WinBlues 7: Doing this idea first
