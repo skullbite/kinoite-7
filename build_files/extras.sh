@@ -52,13 +52,13 @@ git clone --depth 1 https://gitgud.io/Gamer95875/Windows-7-Better.git
 mv Windows-7-Better /usr/share/themes
 cd /tmp
 
-
-# git clone https://gitgud.io/atmk/app-store.git
-# cd app-store
-# git checkout flatpak
-# sed -i '/target_link_libraries(app-store/i target_include_directories(app-store PRIVATE "/usr/include")' CMakeLists.txt
-# build-and-install
-# cd /tmp
+git clone https://gitgud.io/atmk/app-store.git
+cd app-store
+git checkout flatpak
+sed -i '/kitemviews\/extras\/enhanceditemlistview.h/d' src/pages/installed.h
+build-and-install
+install -Dm755 build/bin/app-store /usr/bin/app-store
+cd /tmp
 
 # git clone https://github.com/ublue-os/yafti-gtk.git
 # cd yafti-gtk
