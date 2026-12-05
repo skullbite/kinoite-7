@@ -35,3 +35,6 @@ dnf install -y qt6-qtbase kf6-kunitconversion-devel kf6-kholidays-devel extra-cm
 
 # plymouthvista
 dnf install -y plymouth plymouth-scripts plymouth-plugin-script ImageMagick
+
+# geckium install script
+dnf install -y yq
