@@ -30,3 +30,14 @@ HideIcon=false
 HideInnerBorder=true
 HideTitleBar=false
 Mask=0
+
+[Windeco Exception 3]
+BorderSize=0
+Enabled=true
+ExceptionPattern=Install software wizard
+ExceptionType=1
+HideCaption=true
+HideIcon=true
+HideInnerBorder=true
+HideTitleBar=false
+Mask=0
