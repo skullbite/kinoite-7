@@ -5,7 +5,7 @@ set -ouex pipefail
 # did this because i had like 20 repeated dependencies and it was driving me nuts
 
 if [[ $GAMER == "0" ]]; then
-    dnf remove -y nvtop
+    dnf remove -y nvtop htop
     dnf install -y fastfetch steam tailscale gum glow
     
     dnf copr enable -y secureblue/packages

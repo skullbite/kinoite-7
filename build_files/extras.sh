@@ -20,10 +20,10 @@ cd gwenview-aero
 build-and-install
 cd /tmp
 
-git clone --depth 1 https://gitgud.io/atmk/dolphin-aero.git
-cd dolphin-aero
-build-and-install
-cd /tmp
+# git clone --depth 1 https://gitgud.io/atmk/dolphin-aero.git
+# cd dolphin-aero
+# build-and-install
+# cd /tmp
 
 git clone --depth 1 https://gitgud.io/wackyideas/linver.git
 mkdir -p linver/build
